@@ -27,7 +27,8 @@
 }
 
 .card {
-    border: 1px solid var(--terciary-200);     /* Borde con color variable */
+    border: 1px solid var(--terciary-200);
+    background-color: aquamarine;     /* Borde con color variable */
     border-radius: 12px;                       /* Esquinas redondeadas */
     padding: 24px;                              /* Espaciado interno */
     text-align: center;                         /* Centra el texto */
