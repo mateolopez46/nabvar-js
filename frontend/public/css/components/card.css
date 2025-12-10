@@ -1,0 +1,77 @@
+.services{
+    display: flex;                      /* Convierte el contenedor en flexbox */
+    flex-direction: column;             /* Organiza los elementos uno debajo del otro */
+}
+
+.services__cards-container {
+    display: grid;                      /* Convierte el contenedor en un grid */
+    gap: 24px;                          /* Espacio entre las tarjetas */
+    justify-content: center;            /* Centra el contenido horizontalmente */
+    border: 1px solid var(--terciary-200); /* Borde usando una variable de color */
+    padding: 24px;                      /* Espaciado interno alrededor del grid */
+}
+
+@media (width > 640px) {                /* Breakpoint para pantallas mayores a 640px */
+    .services__cards-container {
+        grid-template-columns: repeat(3, 1fr); /* 2 columnas iguales */
+        max-width: 90%;                /* Limita el ancho máximo al 90% */
+        margin: 100px auto 0;          /* Centra y agrega margen superior */
+    }
+}
+
+@media (width > 1024px) {               /* Breakpoint para pantallas mayores a 1024px */
+    .services__cards-container {
+      
+        max-width: 90%;                /* Mantiene el ancho máximo al 90% */
+    }
+}
+
+.card {
+    border: 1px solid var(--terciary-200);     /* Borde con color variable */
+    border-radius: 12px;                       /* Esquinas redondeadas */
+    padding: 24px;                              /* Espaciado interno */
+    text-align: center;                         /* Centra el texto */
+    min-width: 280px;                           /* Ancho mínimo para celulares pequeños */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);  /* Sombra para profundidad */
+    transition: transform 0.3s ease, 
+                box-shadow 0.3s ease;           /* Transiciones suaves al hacer hover */
+}
+
+.card:hover {
+    transform: translateY(-4px);                /* Eleva la tarjeta visualmente */
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 1);    /* Sombra más intensa al hover */
+}
+
+.card__title {
+    font-size: var(--fs-md);                    /* Tamaño de fuente por variable */
+    font-weight: 600;                            /* Texto semi-negrita */
+    margin-bottom: 16px;                        /* Espacio inferior */
+}
+
+.card__icons {
+    display: flex;                               /* Flexbox para organizar íconos */
+    justify-content: center;                     /* Centra los íconos horizontalmente */
+    gap: 24px;                                   /* Espacio entre ellos */
+    padding: 24px 0px;                           /* Espaciado vertical */
+}
+
+.card__icon {
+    width: 48px;                                 /* Ancho del ícono */
+    height: 48px;                                /* Alto del ícono */
+}
+
+.card__desciption {
+    font-size: var(--fs-xs);                     /* Texto pequeño */
+    line-height: 1.5;                             /* Altura de línea cómoda */
+}
+
+/* BREAKPOINTS */
+
+/*
+ALIAS       max-width      uso típico
+sm          640px          teléfonos grandes
+md          768px          tablets
+lg          1024px         laptops
+xl          1280px         desktop
+2xl         1536px         big screen
+*/

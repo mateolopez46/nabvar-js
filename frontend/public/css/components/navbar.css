@@ -1,0 +1,93 @@
+.header{
+    /* display: grid;
+    grid-template-columns: repeat( 1fr, 1); */
+    /* Estas líneas estaban comentadas: serían para usar grid, pero no se usan */
+
+    position: static;          /* El header mantiene su posición normal en el flujo, no es fijo */
+    top: 0;                    /* No afecta porque position: static no usa top */
+    width: 100%;               /* El header ocupa todo el ancho de la pantalla */
+} 
+
+.navbar__subtitulo{
+    font-size: var(--fs-xs);    /* Tamaño de texto pequeño */
+    color: var(--gray-700);     /* Color gris desde variables */
+}
+
+.navbar__title{
+    margin: 0;                 /* Quita el margen por defecto */
+    padding: 12px;             /* Espacio interno alrededor del título */
+    font-size: var(--fs-md);   /* Tamaño de fuente mediano */
+    text-align: center;        /* Centra el texto horizontalmente */
+}
+
+.navbar{
+    display: flex;             /* Convierte el navbar en contenedor flex */
+    flex-direction: column;    /* Coloca los elementos uno debajo del otro */
+    margin: 0 auto;            /* Centra el elemento horizontalmente */
+    width: 100%;               /* Ocupa todo el ancho disponible */
+    background-color: var(--primary-900); /* Color de fondo usando variable */
+}
+
+/* ======== MOBILE FIRST ======== */
+
+.navbar__list{
+    display: flex;             /* La lista se comporta como un contenedor flex */
+    flex-direction: column;    /* Los items de menú se apilan verticalmente (mobile) */
+    gap: 0;                    /* No hay separación entre elementos */
+    width: 100%;               /* La lista ocupa todo el ancho */
+    list-style: none;          /* Quita los puntos de lista */
+    padding: 0;                /* Quita el padding por defecto */
+    /* justify-content y align-items están comentados porque no se usan */
+}
+
+/* .navbar-item{
+    Esta clase está vacía, no hace nada
+} */
+
+/* .navbar__item{
+    width: 100%;
+} */
+/* Este bloque está comentado, no tiene efecto */
+
+/* ======== ESTILO GENERAL DE LOS ENLACES ======== */
+
+.navbar__link{
+    display: block;             /* Ocupa toda la línea para ser clickeable completo */
+    text-align: center;         /* Centra el texto internamente */
+    padding: 0.8rem;            /* Espaciado interno */
+    text-decoration: none;      /* Quita el subrayado por defecto */
+    color: var(--white);        /* Color del texto */
+    font-size: var(--fs-xs);    /* Tamaño de letra pequeño */
+    transition: color 0.3s ease; /* Suaviza la transición del color */
+}
+
+/* ESTILO CUANDO EL LINK ESTÁ ACTIVO (página actual) */
+.navbar__link.active{
+    background-color: var(--white);        /* Fondo blanco */
+    color: var(--primary-950);             /* Texto oscuro */
+    
+    /* Crea un efecto de trapecio diagonal en el fondo */
+    clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+}
+
+/* Hover: cuando el usuario pasa el cursor por encima */
+.navbar__link:hover{
+    color: var(--secundary-950);           /* Cambia el color del texto */
+}
+
+p{
+    font-size: var(--fs-md);               /* Tamaño de texto por defecto para <p> */
+}
+
+/* ======== BREAKPOINT PARA TABLETS Y DESKTOP —+768px ======== */
+
+@media (width > 768px) {
+    .navbar__list{
+        padding: 0;                       /* Refuerza el padding a cero */
+        margin: 0;                        /* Quita márgenes */
+        flex-direction: row;              /* Cambia de vertical a horizontal */
+        gap: 40px;                        /* Espacio entre los ítems */
+        flex-grow: 1;                     /* La lista ocupa el espacio horizontal disponible */
+        justify-content: space-evenly;    /* Distribuye los elementos equitativamente */
+    }
+}
